@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+
+# Node / React
+node_modules/
+dist/
+
+# Editor
+.vs/
+.vscode/
+
+uploads/
+keys/
+uploads/

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The pure data-structure and algorithm sources are compiled straight into this test program. -->
+    <Compile Include="../../SmartX.Api/Data/Structures/*.cs" />
+    <Compile Include="../../SmartX.Api/Data/MeshGraph.cs" />
+    <Compile Include="../../SmartX.Api/Data/FaultTracker.cs" />
+    <Compile Include="../../SmartX.Api/Data/TelemetryArchive.cs" />
+  </ItemGroup>
+</Project>

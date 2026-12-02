@@ -1,0 +1,104 @@
+/* ---------- Network topology page ---------- */
+.topology-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+@media (max-width: 1000px) {
+  .topology-grid { grid-template-columns: 1fr; }
+}
+.topology-grid .card + .card,
+.topology-grid > div > .card + .card { margin-top: 20px; }
+
+.map-wrap { width: 100%; }
+.topology-svg { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 8px; }
+
+.edge { stroke: #475569; stroke-width: 1.2; opacity: 0.55; }
+.edge-mst { stroke: var(--success); stroke-width: 2.6; opacity: 0.95; }
+.edge-down { stroke: var(--danger); stroke-dasharray: 5 5; opacity: 0.45; }
+.edge-route { stroke: var(--accent); stroke-width: 4.2; opacity: 1; }
+.edge-cost { fill: var(--text-muted); font-size: 11px; pointer-events: none; }
+
+.node { cursor: pointer; outline: none; }
+.node-shape { stroke: var(--bg); stroke-width: 2; }
+.node-online .node-shape { fill: var(--success); }
+.node-offline .node-shape { fill: var(--danger); }
+.node-unreachable .node-shape { fill: var(--warning); }
+.node-gateway .node-shape { fill: var(--accent); }
+.node-label { fill: #0b1220; font-size: 11px; font-weight: 700; pointer-events: none; }
+.node-sub { fill: var(--text-muted); font-size: 10px; pointer-events: none; }
+.selected-ring { fill: none; stroke: var(--text); stroke-width: 2; }
+.cut-ring { fill: none; stroke: var(--warning); stroke-width: 2; stroke-dasharray: 3 3; }
+.node:hover .node-shape, .node:focus-visible .node-shape { stroke: var(--text); }
+
+.map-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.map-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.swatch-online { background: var(--success); }
+.swatch-offline { background: var(--danger); }
+.swatch-unreachable { background: var(--warning); }
+.swatch-cut { background: transparent; border: 2px dashed var(--warning); }
+.line-swatch { width: 20px; height: 0; display: inline-block; border-top: 3px solid; }
+.line-mst { border-color: var(--success); }
+.line-spare { border-color: #475569; border-top-width: 1px; }
+.line-route { border-color: var(--accent); border-top-width: 4px; }
+
+.node-badge-online { background: rgba(34, 197, 94, 0.18); color: var(--success); }
+.node-badge-offline { background: rgba(248, 113, 113, 0.18); color: var(--danger); }
+.node-badge-unreachable { background: rgba(249, 115, 22, 0.18); color: var(--warning); }
+
+.inline-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-muted); }
+.inline-field input, .inline-field select, .track-form input {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.track-form { display: flex; gap: 8px; margin: 12px 0; }
+.track-form input { flex: 1; min-width: 0; }
+.node-facts { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
+.plain-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.plain-list li { padding: 5px 0; border-bottom: 1px solid var(--border); }
+.plain-list li:last-child { border-bottom: none; }
+.warn-text { color: var(--warning); font-size: 13px; }
+.sub-title { font-size: 13px; font-weight: 600; margin: 16px 0 8px; color: var(--text-muted); }
+
+/* ---------- Routes ---------- */
+.route-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.route-message { font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
+.route-rerouted { border-left: 3px solid var(--warning); padding-left: 12px; }
+.row-total td { font-weight: 600; border-top: 1px solid var(--border); }
+.route-compare { margin-top: 14px; }
+
+/* ---------- Archive ---------- */
+.sparkline { width: 100%; height: 62px; margin: 4px 0 10px; }
+.sparkline polyline { stroke: var(--accent); }
+.archive-table { max-height: 320px; }
+.compare-box { margin-top: 16px; }
+
+/* ---------- Fault lifecycle and patterns ---------- */
+.mini-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.mini-stats strong { color: var(--text); font-size: 15px; }
+.fault-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.fault-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.timeline { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; }
+.timeline li { display: flex; gap: 10px; padding: 3px 0; }
+.ev { font-weight: 600; min-width: 92px; }
+.ev-Raised { color: var(--danger); }
+.ev-Acknowledged { color: var(--warning); }
+.ev-Resolved { color: var(--success); }
+.ev-Changed { color: #93c5fd; }
+.suggestion-actions { display: flex; flex-wrap: wrap; gap: 8px; }

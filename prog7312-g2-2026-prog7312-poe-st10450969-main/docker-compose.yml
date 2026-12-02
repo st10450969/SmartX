@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./SmartX.Api
+    ports:
+      - "5279:8080"
+
+  client:
+    build: ./smartx-client
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
